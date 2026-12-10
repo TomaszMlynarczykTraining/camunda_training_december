@@ -1,4 +1,4 @@
-# Training repository for Asseco
+# Training repository 
 
 Simple training application with Spring Boot, Camunda 7 and H2 db.
 
