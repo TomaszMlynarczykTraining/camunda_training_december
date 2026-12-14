@@ -10,6 +10,7 @@
         <bpmn:flowNodeRef>Activity_0riu69i</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_0tvlgjz</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_01bdyrd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0mktecx</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_168891e" name="Service">
         <bpmn:flowNodeRef>Event_04hulh9</bpmn:flowNodeRef>
@@ -36,13 +37,19 @@
       <bpmn:outgoing>Flow_0pj0ov3</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:endEvent id="Event_01bdyrd" name="Zakoncz proces">
-      <bpmn:incoming>Flow_0pj0ov3</bpmn:incoming>
+      <bpmn:incoming>Flow_1o7h1xo</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_1w71lzh" sourceRef="Event_0lbdchq" targetRef="Activity_0riu69i" />
     <bpmn:sequenceFlow id="Flow_1ojy8me" sourceRef="Activity_0riu69i" targetRef="Gateway_0tvlgjz" />
     <bpmn:sequenceFlow id="Flow_1mpjrn3" sourceRef="Activity_1oz7ff7" targetRef="Event_04hulh9" />
     <bpmn:sequenceFlow id="Flow_17se45q" name="Tak" sourceRef="Gateway_0tvlgjz" targetRef="Activity_1oz7ff7" />
-    <bpmn:sequenceFlow id="Flow_0pj0ov3" name="Nie" sourceRef="Gateway_0tvlgjz" targetRef="Event_01bdyrd" />
+    <bpmn:sequenceFlow id="Flow_0pj0ov3" name="Nie" sourceRef="Gateway_0tvlgjz" targetRef="Event_0mktecx" />
+    <bpmn:sequenceFlow id="Flow_1o7h1xo" sourceRef="Event_0mktecx" targetRef="Event_01bdyrd" />
+    <bpmn:intermediateCatchEvent id="Event_0mktecx" name="Poczekaj">
+      <bpmn:incoming>Flow_0pj0ov3</bpmn:incoming>
+      <bpmn:outgoing>Flow_1o7h1xo</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_10tjtrh" />
+    </bpmn:intermediateCatchEvent>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1ikj7r6">
@@ -84,17 +91,23 @@
           <dc:Bounds x="1031" y="245" width="78" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1bzeu7k_di" bpmnElement="Event_0mktecx">
+        <dc:Bounds x="842" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="838" y="245" width="45" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1w71lzh_di" bpmnElement="Flow_1w71lzh">
         <di:waypoint x="323" y="220" />
         <di:waypoint x="375" y="220" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1mpjrn3_di" bpmnElement="Flow_1mpjrn3">
-        <di:waypoint x="950" y="480" />
-        <di:waypoint x="1052" y="480" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1ojy8me_di" bpmnElement="Flow_1ojy8me">
         <di:waypoint x="475" y="220" />
         <di:waypoint x="625" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1mpjrn3_di" bpmnElement="Flow_1mpjrn3">
+        <di:waypoint x="950" y="480" />
+        <di:waypoint x="1052" y="480" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_17se45q_di" bpmnElement="Flow_17se45q">
         <di:waypoint x="650" y="245" />
@@ -106,10 +119,14 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0pj0ov3_di" bpmnElement="Flow_0pj0ov3">
         <di:waypoint x="675" y="220" />
-        <di:waypoint x="1052" y="220" />
+        <di:waypoint x="842" y="220" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="701" y="202" width="17" height="14" />
+          <dc:Bounds x="711" y="202" width="17" height="14" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1o7h1xo_di" bpmnElement="Flow_1o7h1xo">
+        <di:waypoint x="878" y="220" />
+        <di:waypoint x="1052" y="220" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
