@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0zk60w9" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0zk60w9" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
   <bpmn:collaboration id="Collaboration_1ikj7r6">
     <bpmn:participant id="Participant_14an5x5" name="Proces sprzedazowy" processRef="Process_0k4cmbw" />
   </bpmn:collaboration>
@@ -7,10 +7,10 @@
     <bpmn:laneSet id="LaneSet_1cmi2hn">
       <bpmn:lane id="Lane_17lgmrg" name="User">
         <bpmn:flowNodeRef>Event_0lbdchq</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Activity_0riu69i</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_0tvlgjz</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_01bdyrd</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_0mktecx</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0riu69i</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_168891e" name="Service">
         <bpmn:flowNodeRef>Event_04hulh9</bpmn:flowNodeRef>
@@ -20,18 +20,10 @@
     <bpmn:startEvent id="Event_0lbdchq">
       <bpmn:outgoing>Flow_1w71lzh</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:task id="Activity_0riu69i" name="Wprowadz formularz">
-      <bpmn:incoming>Flow_1w71lzh</bpmn:incoming>
-      <bpmn:outgoing>Flow_1ojy8me</bpmn:outgoing>
-    </bpmn:task>
     <bpmn:endEvent id="Event_04hulh9">
       <bpmn:incoming>Flow_1mpjrn3</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:task id="Activity_1oz7ff7" name="Zapis formularza">
-      <bpmn:incoming>Flow_17se45q</bpmn:incoming>
-      <bpmn:outgoing>Flow_1mpjrn3</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:exclusiveGateway id="Gateway_0tvlgjz" name="Czy formularz jest poprawny">
+    <bpmn:exclusiveGateway id="Gateway_0tvlgjz" name="Czy formularz jest poprawny" default="Flow_17se45q">
       <bpmn:incoming>Flow_1ojy8me</bpmn:incoming>
       <bpmn:outgoing>Flow_17se45q</bpmn:outgoing>
       <bpmn:outgoing>Flow_0pj0ov3</bpmn:outgoing>
@@ -48,8 +40,18 @@
     <bpmn:intermediateCatchEvent id="Event_0mktecx" name="Poczekaj">
       <bpmn:incoming>Flow_0pj0ov3</bpmn:incoming>
       <bpmn:outgoing>Flow_1o7h1xo</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="TimerEventDefinition_10tjtrh" />
+      <bpmn:timerEventDefinition id="TimerEventDefinition_10tjtrh">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT10S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
     </bpmn:intermediateCatchEvent>
+    <bpmn:manualTask id="Activity_0riu69i" name="Wprowadz formularz">
+      <bpmn:incoming>Flow_1w71lzh</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ojy8me</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:manualTask id="Activity_1oz7ff7" name="Zapis formularza">
+      <bpmn:incoming>Flow_17se45q</bpmn:incoming>
+      <bpmn:outgoing>Flow_1mpjrn3</bpmn:outgoing>
+    </bpmn:manualTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1ikj7r6">
@@ -68,16 +70,8 @@
       <bpmndi:BPMNShape id="Event_0lbdchq_di" bpmnElement="Event_0lbdchq">
         <dc:Bounds x="287" y="202" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0riu69i_di" bpmnElement="Activity_0riu69i">
-        <dc:Bounds x="375" y="180" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_04hulh9_di" bpmnElement="Event_04hulh9">
         <dc:Bounds x="1052" y="462" width="36" height="36" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1oz7ff7_di" bpmnElement="Activity_1oz7ff7">
-        <dc:Bounds x="850" y="440" width="100" height="80" />
-        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0tvlgjz_di" bpmnElement="Gateway_0tvlgjz" isMarkerVisible="true">
         <dc:Bounds x="625" y="195" width="50" height="50" />
@@ -96,6 +90,12 @@
         <bpmndi:BPMNLabel>
           <dc:Bounds x="838" y="245" width="45" height="14" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_02pajtx_di" bpmnElement="Activity_0riu69i">
+        <dc:Bounds x="375" y="180" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_150fd0c_di" bpmnElement="Activity_1oz7ff7">
+        <dc:Bounds x="850" y="440" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1w71lzh_di" bpmnElement="Flow_1w71lzh">
         <di:waypoint x="323" y="220" />

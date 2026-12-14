@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1onu9zf" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="Process_1f9c2x6" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0b5rzko</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="Event_1k0rn1o" name="Oferta odrzucona z powodu negatywnej kontroli">
+      <bpmn:incoming>Flow_1yjtf07</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:subProcess id="Activity_03za818" name="Obsluga klienta">
+      <bpmn:incoming>Flow_0b5rzko</bpmn:incoming>
+      <bpmn:outgoing>Flow_0wjvt2u</bpmn:outgoing>
+      <bpmn:startEvent id="Event_1iv7d3x">
+        <bpmn:outgoing>Flow_0amqw16</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:manualTask id="Activity_1rfd57a" name="Wprowadzenie danych do excela">
+        <bpmn:incoming>Flow_15wcwj3</bpmn:incoming>
+        <bpmn:outgoing>Flow_0gnmipj</bpmn:outgoing>
+      </bpmn:manualTask>
+      <bpmn:endEvent id="Event_1hb001z">
+        <bpmn:incoming>Flow_0gnmipj</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_0amqw16" sourceRef="Event_1iv7d3x" targetRef="Activity_0x56iel" />
+      <bpmn:sequenceFlow id="Flow_15wcwj3" sourceRef="Activity_0x56iel" targetRef="Activity_1rfd57a" />
+      <bpmn:sequenceFlow id="Flow_0gnmipj" sourceRef="Activity_1rfd57a" targetRef="Event_1hb001z" />
+      <bpmn:userTask id="Activity_0x56iel" name="Poinformowanie klienta">
+        <bpmn:incoming>Flow_0amqw16</bpmn:incoming>
+        <bpmn:outgoing>Flow_15wcwj3</bpmn:outgoing>
+      </bpmn:userTask>
+    </bpmn:subProcess>
+    <bpmn:callActivity id="Activity_0t7juuf" name="Wprowadzenie listy klientow" calledElement="PR_002_ST_PROCESS">
+      <bpmn:incoming>Flow_0wjvt2u</bpmn:incoming>
+      <bpmn:outgoing>Flow_1yjtf07</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:sequenceFlow id="Flow_1yjtf07" sourceRef="Activity_0t7juuf" targetRef="Event_1k0rn1o" />
+    <bpmn:sequenceFlow id="Flow_0wjvt2u" sourceRef="Activity_03za818" targetRef="Activity_0t7juuf" />
+    <bpmn:sequenceFlow id="Flow_0b5rzko" sourceRef="StartEvent_1" targetRef="Activity_03za818" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1f9c2x6">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="162" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1k0rn1o_di" bpmnElement="Event_1k0rn1o">
+        <dc:Bounds x="812" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1007" y="203" width="85" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_16t3ycu_di" bpmnElement="Activity_0t7juuf">
+        <dc:Bounds x="550" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_03za818_di" bpmnElement="Activity_03za818" isExpanded="false">
+        <dc:Bounds x="310" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1yjtf07_di" bpmnElement="Flow_1yjtf07">
+        <di:waypoint x="650" y="180" />
+        <di:waypoint x="812" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0wjvt2u_di" bpmnElement="Flow_0wjvt2u">
+        <di:waypoint x="410" y="180" />
+        <di:waypoint x="550" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0b5rzko_di" bpmnElement="Flow_0b5rzko">
+        <di:waypoint x="218" y="180" />
+        <di:waypoint x="310" y="180" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_0m4dhuy">
+    <bpmndi:BPMNPlane id="BPMNPlane_0z8cqgt" bpmnElement="Activity_03za818">
+      <bpmndi:BPMNShape id="Event_1iv7d3x_di" bpmnElement="Event_1iv7d3x">
+        <dc:Bounds x="180" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_08bcfu8_di" bpmnElement="Activity_1rfd57a">
+        <dc:Bounds x="410" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1hb001z_di" bpmnElement="Event_1hb001z">
+        <dc:Bounds x="562" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_13fku2v_di" bpmnElement="Activity_0x56iel">
+        <dc:Bounds x="270" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0amqw16_di" bpmnElement="Flow_0amqw16">
+        <di:waypoint x="216" y="120" />
+        <di:waypoint x="270" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15wcwj3_di" bpmnElement="Flow_15wcwj3">
+        <di:waypoint x="370" y="120" />
+        <di:waypoint x="410" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0gnmipj_di" bpmnElement="Flow_0gnmipj">
+        <di:waypoint x="510" y="120" />
+        <di:waypoint x="562" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
