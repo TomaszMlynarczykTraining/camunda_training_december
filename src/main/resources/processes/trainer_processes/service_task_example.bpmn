@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0inu6f9" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0inu6f9" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
   <bpmn:process id="PR_002_ST_PROCESS" name="Testowy proces delegata" isExecutable="true">
     <bpmn:startEvent id="StartEvent_1">
       <bpmn:outgoing>Flow_1h6enna</bpmn:outgoing>
@@ -8,43 +8,70 @@
     <bpmn:endEvent id="Event_0hloxvk">
       <bpmn:incoming>Flow_1oaik6q</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="Flow_1hiau2p" sourceRef="Activity_01b3g7y" targetRef="Activity_15vq3wc" />
+    <bpmn:sequenceFlow id="Flow_1hiau2p" sourceRef="Activity_01b3g7y" targetRef="Gateway_0tkbyel" />
     <bpmn:sequenceFlow id="Flow_1oaik6q" sourceRef="Activity_15vq3wc" targetRef="Event_0hloxvk" />
     <bpmn:userTask id="Activity_15vq3wc" name="Fake task to stop">
-      <bpmn:incoming>Flow_1hiau2p</bpmn:incoming>
+      <bpmn:incoming>Flow_1xd9yg0</bpmn:incoming>
       <bpmn:outgoing>Flow_1oaik6q</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="Activity_01b3g7y" name="Set variable" camunda:delegateExpression="${mockDelegate}">
       <bpmn:incoming>Flow_1h6enna</bpmn:incoming>
       <bpmn:outgoing>Flow_1hiau2p</bpmn:outgoing>
     </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_0tkbyel" default="Flow_1dnbc3a">
+      <bpmn:incoming>Flow_1hiau2p</bpmn:incoming>
+      <bpmn:outgoing>Flow_1xd9yg0</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1dnbc3a</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_1xd9yg0" sourceRef="Gateway_0tkbyel" targetRef="Activity_15vq3wc">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${amount&gt;15}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:endEvent id="Event_0y2h48k">
+      <bpmn:incoming>Flow_1dnbc3a</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1dnbc3a" sourceRef="Gateway_0tkbyel" targetRef="Event_0y2h48k" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="PR_002_ST_PROCESS">
-      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
-        <dc:Bounds x="182" y="102" width="36" height="36" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0hloxvk_di" bpmnElement="Event_0hloxvk">
-        <dc:Bounds x="662" y="102" width="36" height="36" />
+        <dc:Bounds x="912" y="102" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_07q3ekz_di" bpmnElement="Activity_15vq3wc">
-        <dc:Bounds x="480" y="80" width="100" height="80" />
+        <dc:Bounds x="730" y="80" width="100" height="80" />
         <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="102" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1efb4al_di" bpmnElement="Activity_01b3g7y">
         <dc:Bounds x="290" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0tkbyel_di" bpmnElement="Gateway_0tkbyel" isMarkerVisible="true">
+        <dc:Bounds x="485" y="95" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0y2h48k_di" bpmnElement="Event_0y2h48k">
+        <dc:Bounds x="732" y="212" width="36" height="36" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1h6enna_di" bpmnElement="Flow_1h6enna">
-        <di:waypoint x="218" y="120" />
+        <di:waypoint x="188" y="120" />
         <di:waypoint x="290" y="120" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1oaik6q_di" bpmnElement="Flow_1oaik6q">
-        <di:waypoint x="580" y="120" />
-        <di:waypoint x="662" y="120" />
+        <di:waypoint x="830" y="120" />
+        <di:waypoint x="912" y="120" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1hiau2p_di" bpmnElement="Flow_1hiau2p">
         <di:waypoint x="390" y="120" />
-        <di:waypoint x="480" y="120" />
+        <di:waypoint x="485" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1xd9yg0_di" bpmnElement="Flow_1xd9yg0">
+        <di:waypoint x="535" y="120" />
+        <di:waypoint x="730" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1dnbc3a_di" bpmnElement="Flow_1dnbc3a">
+        <di:waypoint x="510" y="145" />
+        <di:waypoint x="510" y="230" />
+        <di:waypoint x="732" y="230" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
