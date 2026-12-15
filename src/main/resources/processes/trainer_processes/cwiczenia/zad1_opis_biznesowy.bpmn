@@ -40,10 +40,12 @@
       <bpmn:outgoing>Flow_1oqlfy4</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:userTask id="Activity_14ld20r" name="Kontrola wykonywalnosci">
+      <bpmn:extensionElements />
       <bpmn:incoming>Flow_1oqlfy4</bpmn:incoming>
       <bpmn:outgoing>Flow_1xgnxxd</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="Gateway_03tlmrw" name="Jaki jest wynik kontroli?" default="Flow_1144tc0">
+      <bpmn:extensionElements />
       <bpmn:incoming>Flow_1xgnxxd</bpmn:incoming>
       <bpmn:outgoing>Flow_1144tc0</bpmn:outgoing>
       <bpmn:outgoing>Flow_07soyfg</bpmn:outgoing>

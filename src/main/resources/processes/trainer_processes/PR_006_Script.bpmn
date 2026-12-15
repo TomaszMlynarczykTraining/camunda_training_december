@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1kh9xpt" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="PR_006_Script" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0rolzux</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_0rolzux" sourceRef="StartEvent_1" targetRef="Activity_05mluei" />
+    <bpmn:endEvent id="Event_0kwtp4y">
+      <bpmn:incoming>Flow_1cd8ov2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0jc7nio" sourceRef="Activity_05mluei" targetRef="Activity_14xnlfu" />
+    <bpmn:sequenceFlow id="Flow_1cd8ov2" sourceRef="Activity_14xnlfu" targetRef="Event_0kwtp4y" />
+    <bpmn:userTask id="Activity_14xnlfu" name="Fake task to stop">
+      <bpmn:incoming>Flow_0jc7nio</bpmn:incoming>
+      <bpmn:outgoing>Flow_1cd8ov2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="Activity_05mluei" name="Script task">
+      <bpmn:extensionElements>
+        <camunda:executionListener expression="${execution.setVariable(&#39;newVar&#39;, &#39;fromListener&#39;)}}" event="start" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0rolzux</bpmn:incoming>
+      <bpmn:outgoing>Flow_0jc7nio</bpmn:outgoing>
+      <bpmn:script>execution.setVariable('myName', 'Tomasz')</bpmn:script>
+    </bpmn:scriptTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="PR_006_Script">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0kwtp4y_di" bpmnElement="Event_0kwtp4y">
+        <dc:Bounds x="592" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1n4r06b_di" bpmnElement="Activity_14xnlfu">
+        <dc:Bounds x="400" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0dntpsa_di" bpmnElement="Activity_05mluei">
+        <dc:Bounds x="270" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0rolzux_di" bpmnElement="Flow_0rolzux">
+        <di:waypoint x="218" y="120" />
+        <di:waypoint x="270" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0jc7nio_di" bpmnElement="Flow_0jc7nio">
+        <di:waypoint x="370" y="120" />
+        <di:waypoint x="400" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1cd8ov2_di" bpmnElement="Flow_1cd8ov2">
+        <di:waypoint x="500" y="120" />
+        <di:waypoint x="592" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
