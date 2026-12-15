@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_18bg1va" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="Process_1a4e580" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0hv0ksi</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="Gateway_050g0o4" name="Kwota na fakturze?">
+      <bpmn:incoming>Flow_0hv0ksi</bpmn:incoming>
+      <bpmn:outgoing>Flow_1h0eqjb</bpmn:outgoing>
+      <bpmn:outgoing>Flow_11t35iu</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0hv0ksi" sourceRef="StartEvent_1" targetRef="Gateway_050g0o4" />
+    <bpmn:endEvent id="Event_1n5f8u5" name="Priorytet wysoki">
+      <bpmn:incoming>Flow_1h0eqjb</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1h0eqjb" name="&#62;5000" sourceRef="Gateway_050g0o4" targetRef="Event_1n5f8u5" />
+    <bpmn:exclusiveGateway id="Gateway_0a13u4f" name="Liczba przedmiotow">
+      <bpmn:incoming>Flow_11t35iu</bpmn:incoming>
+      <bpmn:outgoing>Flow_1jvjitj</bpmn:outgoing>
+      <bpmn:outgoing>Flow_13yk5qb</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_11t35iu" name="&#60;5000" sourceRef="Gateway_050g0o4" targetRef="Gateway_0a13u4f" />
+    <bpmn:endEvent id="Event_10b8z1x" name="Priorytet wysoki">
+      <bpmn:incoming>Flow_1jvjitj</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1jvjitj" name="pomiedzy 10 a 30" sourceRef="Gateway_0a13u4f" targetRef="Event_10b8z1x" />
+    <bpmn:endEvent id="Event_1lkirrd" name="Priorytet niski">
+      <bpmn:incoming>Flow_13yk5qb</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_13yk5qb" name="kazdy inny przypadek" sourceRef="Gateway_0a13u4f" targetRef="Event_1lkirrd" />
+    <bpmn:textAnnotation id="TextAnnotation_136ravh">
+      <bpmn:text>na wejscie - kwota faktury, liczba przedmiotow na zamowieniu</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1j14ytf" associationDirection="None" sourceRef="StartEvent_1" targetRef="TextAnnotation_136ravh" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1a4e580">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="252" y="222" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_050g0o4_di" bpmnElement="Gateway_050g0o4" isMarkerVisible="true">
+        <dc:Bounds x="345" y="215" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="337" y="156" width="46" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1n5f8u5_di" bpmnElement="Event_1n5f8u5">
+        <dc:Bounds x="762" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="741" y="265" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0a13u4f_di" bpmnElement="Gateway_0a13u4f" isMarkerVisible="true">
+        <dc:Bounds x="475" y="405" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="478" y="373" width="63" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_10b8z1x_di" bpmnElement="Event_10b8z1x">
+        <dc:Bounds x="802" y="412" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="781" y="455" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1lkirrd_di" bpmnElement="Event_1lkirrd">
+        <dc:Bounds x="802" y="582" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="787" y="625" width="67" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_1j14ytf_di" bpmnElement="Association_1j14ytf">
+        <di:waypoint x="263" y="224" />
+        <di:waypoint x="238" y="166" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TextAnnotation_136ravh_di" bpmnElement="TextAnnotation_136ravh">
+        <dc:Bounds x="160" y="80" width="104" height="86" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0hv0ksi_di" bpmnElement="Flow_0hv0ksi">
+        <di:waypoint x="288" y="240" />
+        <di:waypoint x="345" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1h0eqjb_di" bpmnElement="Flow_1h0eqjb">
+        <di:waypoint x="395" y="240" />
+        <di:waypoint x="762" y="240" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="563" y="222" width="31" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11t35iu_di" bpmnElement="Flow_11t35iu">
+        <di:waypoint x="370" y="265" />
+        <di:waypoint x="370" y="430" />
+        <di:waypoint x="475" y="430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="370" y="344.5" width="31" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1jvjitj_di" bpmnElement="Flow_1jvjitj">
+        <di:waypoint x="525" y="430" />
+        <di:waypoint x="802" y="430" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="617" y="380" width="87" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13yk5qb_di" bpmnElement="Flow_13yk5qb">
+        <di:waypoint x="500" y="455" />
+        <di:waypoint x="500" y="600" />
+        <di:waypoint x="802" y="600" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="524" y="489.5" width="52" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
