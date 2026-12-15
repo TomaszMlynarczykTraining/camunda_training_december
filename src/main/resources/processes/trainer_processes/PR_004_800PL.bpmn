@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1u294l7" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="PR_004_800PL" name="Glowny proces o 800 PLUS" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="Zlozenie wniosku o 800 plus">
+      <bpmn:outgoing>Flow_1ot9jz2</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1ot9jz2" sourceRef="StartEvent_1" targetRef="Activity_03xad87" />
+    <bpmn:userTask id="Activity_03xad87" name="Potwierdzenie przyjecia wniosku">
+      <bpmn:incoming>Flow_1ot9jz2</bpmn:incoming>
+      <bpmn:outgoing>Flow_06hvklz</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_1t6wu83" name="Czy kwota dochodu jest odpowiednia?" default="Flow_0mc565p">
+      <bpmn:incoming>Flow_06hvklz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ezpvxc</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0mc565p</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_06hvklz" sourceRef="Activity_03xad87" targetRef="Gateway_1t6wu83" />
+    <bpmn:sequenceFlow id="Flow_0ezpvxc" name="&#60;10000 PLN" sourceRef="Gateway_1t6wu83" targetRef="Activity_0x0k4vt">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${amount&lt;10000}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:endEvent id="Event_1jjg31i" name="Odrzucenie wniosku">
+      <bpmn:incoming>Flow_0mc565p</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0mc565p" name="&#62;10000 PLN" sourceRef="Gateway_1t6wu83" targetRef="Event_1jjg31i" />
+    <bpmn:callActivity id="Activity_0x0k4vt" name="Wyslij informacje o przyjeciu wniosku" calledElement="PR_005_WYSYLKA_RECZNA">
+      <bpmn:extensionElements>
+        <camunda:in source="name" target="localName" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0ezpvxc</bpmn:incoming>
+      <bpmn:outgoing>Flow_0pfsiaw</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="Event_0psdij8" name="Koniec obslugi wniosku">
+      <bpmn:incoming>Flow_0pfsiaw</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0pfsiaw" sourceRef="Activity_0x0k4vt" targetRef="Event_0psdij8" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="PR_004_800PL">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="158" y="205" width="85" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_10bo2it_di" bpmnElement="Activity_03xad87">
+        <dc:Bounds x="360" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1t6wu83_di" bpmnElement="Gateway_1t6wu83" isMarkerVisible="true">
+        <dc:Bounds x="605" y="155" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="596" y="100" width="68" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1jjg31i_di" bpmnElement="Event_1jjg31i">
+        <dc:Bounds x="902" y="422" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="892" y="465" width="57" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1p3wvbv_di" bpmnElement="Activity_0x0k4vt">
+        <dc:Bounds x="870" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0psdij8_di" bpmnElement="Event_0psdij8">
+        <dc:Bounds x="1192" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1174" y="205" width="72" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1ot9jz2_di" bpmnElement="Flow_1ot9jz2">
+        <di:waypoint x="218" y="180" />
+        <di:waypoint x="360" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_06hvklz_di" bpmnElement="Flow_06hvklz">
+        <di:waypoint x="460" y="180" />
+        <di:waypoint x="605" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ezpvxc_di" bpmnElement="Flow_0ezpvxc">
+        <di:waypoint x="655" y="180" />
+        <di:waypoint x="870" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="719" y="162" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0mc565p_di" bpmnElement="Flow_0mc565p">
+        <di:waypoint x="630" y="205" />
+        <di:waypoint x="630" y="440" />
+        <di:waypoint x="902" y="440" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="649" y="267.5" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0pfsiaw_di" bpmnElement="Flow_0pfsiaw">
+        <di:waypoint x="970" y="180" />
+        <di:waypoint x="1192" y="180" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

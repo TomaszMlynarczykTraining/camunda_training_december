@@ -76,6 +76,11 @@
       <bpmn:incoming>Flow_065x07q</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:serviceTask id="Activity_1q8v3q0" name="Pobierz dostepnosc personelu" camunda:delegateExpression="${mockDelegate}">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="Input_0ejgigm" />
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_07soyfg</bpmn:incoming>
       <bpmn:outgoing>Flow_0kyfvxp</bpmn:outgoing>
     </bpmn:serviceTask>
