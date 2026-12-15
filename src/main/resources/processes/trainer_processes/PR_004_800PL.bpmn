@@ -5,7 +5,8 @@
       <bpmn:outgoing>Flow_1ot9jz2</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_1ot9jz2" sourceRef="StartEvent_1" targetRef="Activity_03xad87" />
-    <bpmn:userTask id="Activity_03xad87" name="Potwierdzenie przyjecia wniosku">
+    <bpmn:userTask id="Activity_03xad87" name="Potwierdzenie przyjecia wniosku" camunda:formRef="FR_001_ACCEPTANCE" camunda:formRefBinding="latest">
+      <bpmn:extensionElements />
       <bpmn:incoming>Flow_1ot9jz2</bpmn:incoming>
       <bpmn:outgoing>Flow_06hvklz</bpmn:outgoing>
     </bpmn:userTask>
