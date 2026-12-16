@@ -1,0 +1,37 @@
+{
+  "components": [
+    {
+      "label": "wybor Pozyczki",
+      "values": [
+        {
+          "label": "long",
+          "value": "long"
+        },
+        {
+          "label": "short",
+          "value": "short"
+        },
+        {
+          "label": "house",
+          "value": "house"
+        }
+      ],
+      "type": "radio",
+      "layout": {
+        "row": "Row_0zk94kb",
+        "columns": null
+      },
+      "id": "Field_0h858b3",
+      "key": "wyborPozyczki"
+    }
+  ],
+  "type": "default",
+  "id": "Form_00hbju6",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.54.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}

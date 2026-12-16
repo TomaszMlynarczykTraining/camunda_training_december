@@ -1,0 +1,28 @@
+{
+  "components": [
+    {
+      "label": "Fill Data",
+      "type": "number",
+      "layout": {
+        "row": "Row_043kdll",
+        "columns": null
+      },
+      "id": "Field_098apts",
+      "key": "fillData",
+      "validate": {
+        "required": true,
+        "min": "0"
+      },
+      "decimalDigits": 1
+    }
+  ],
+  "type": "default",
+  "id": "Form_1bqy5le",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.54.0"
+  },
+  "executionPlatform": "Camunda Platform",
+  "executionPlatformVersion": "7.24.0",
+  "schemaVersion": 19
+}
