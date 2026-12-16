@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_0t5kb15" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <decision id="DMN_002_STATUS" name="Decision 1">
+    <decisionTable id="DecisionTable_153qob4" hitPolicy="FIRST">
+      <input id="Input_1" label="Country" camunda:inputVariable="country">
+        <inputExpression id="InputExpression_1" typeRef="string">
+          <text></text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0s2evsr" label="Value" camunda:inputVariable="value">
+        <inputExpression id="LiteralExpression_0439wpo" typeRef="string">
+          <text></text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Status" name="status" typeRef="string" />
+      <rule id="DecisionRule_07r4ttx">
+        <inputEntry id="UnaryTests_13jcwmp">
+          <text>not("PL")</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_02o4xpe">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0fq27op">
+          <text>"NIEKATYWNE"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_11hrgec">
+        <inputEntry id="UnaryTests_1ack5ey">
+          <text>"PL"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1p3e1rt">
+          <text>&gt;2000</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0clvkcj">
+          <text>"PRZYJETE"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_17t2i3k">
+        <inputEntry id="UnaryTests_1j6tviy">
+          <text>"PL"</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0ieza6j">
+          <text>&lt;2000</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0oufozx">
+          <text>"ZARCHWIZOWANE"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0f4uakd">
+        <inputEntry id="UnaryTests_0dryw1d">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0nn8ciq">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0q2nbof">
+          <text>"NIEZNANE"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_18y26se_di" dmnElementRef="DMN_002_STATUS">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

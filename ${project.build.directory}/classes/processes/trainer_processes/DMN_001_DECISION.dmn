@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:camunda="http://camunda.org/schema/1.0/dmn" id="Definitions_1y121jx" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <decision id="DMN_001_DEC" name="Decision 1">
+    <decisionTable id="DecisionTable_1awm902">
+      <input id="Input_1" label="Amount" camunda:inputVariable="amount">
+        <inputExpression id="InputExpression_1" typeRef="integer">
+          <text></text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Decision" name="decision" typeRef="string" />
+      <rule id="DecisionRule_0rdtyp8">
+        <inputEntry id="UnaryTests_0ljfvep">
+          <text>&lt;500 </text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0z74sj3">
+          <text>"Tak"</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0oz8ef8">
+        <inputEntry id="UnaryTests_0h4bc5w">
+          <text>&gt;500</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0atmrpb">
+          <text>"Nie"</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_0oxugi3_di" dmnElementRef="DMN_001_DEC">
+        <dc:Bounds height="80" width="180" x="160" y="70" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

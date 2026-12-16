@@ -31,6 +31,7 @@
         <bpmn:flowNodeRef>Event_1k0rn1o</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_03za818</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Activity_0t7juuf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1b58jqk</bpmn:flowNodeRef>
       </bpmn:lane>
       <bpmn:lane id="Lane_17hjzdc" name="Pracownik komercyjny">
         <bpmn:flowNodeRef>Activity_16ao9ar</bpmn:flowNodeRef>
@@ -44,7 +45,7 @@
       <bpmn:incoming>Flow_1oqlfy4</bpmn:incoming>
       <bpmn:outgoing>Flow_1xgnxxd</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:exclusiveGateway id="Gateway_03tlmrw" name="Jaki jest wynik kontroli?" default="Flow_0fszev2">
+    <bpmn:exclusiveGateway id="Gateway_03tlmrw" name="Jaki jest wynik kontroli?" default="Flow_07soyfg">
       <bpmn:incoming>Flow_1xgnxxd</bpmn:incoming>
       <bpmn:outgoing>Flow_07soyfg</bpmn:outgoing>
       <bpmn:outgoing>Flow_0fszev2</bpmn:outgoing>
@@ -63,9 +64,7 @@
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_1oqlfy4" sourceRef="StartEvent_1" targetRef="Activity_14ld20r" />
     <bpmn:sequenceFlow id="Flow_1xgnxxd" sourceRef="Activity_14ld20r" targetRef="Gateway_03tlmrw" />
-    <bpmn:sequenceFlow id="Flow_07soyfg" name="Kontrola pozytywna" sourceRef="Gateway_03tlmrw" targetRef="Activity_1q8v3q0">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${true}</bpmn:conditionExpression>
-    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_07soyfg" name="Kontrola pozytywna" sourceRef="Gateway_03tlmrw" targetRef="Activity_1q8v3q0" />
     <bpmn:sequenceFlow id="Flow_0kyfvxp" sourceRef="Activity_1q8v3q0" targetRef="Gateway_0eb6jbo" />
     <bpmn:sequenceFlow id="Flow_1rp3mn3" name="Nie" sourceRef="Gateway_0eb6jbo" targetRef="Event_0ogov5k" />
     <bpmn:sequenceFlow id="Flow_0ssvsyo" name="Tak" sourceRef="Gateway_0eb6jbo" targetRef="Activity_16ao9ar">
@@ -76,6 +75,11 @@
       <bpmn:incoming>Flow_065x07q</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:serviceTask id="Activity_1q8v3q0" name="Pobierz dostepnosc personelu" camunda:delegateExpression="${mockDelegate}">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="Input_0ejgigm" />
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_07soyfg</bpmn:incoming>
       <bpmn:outgoing>Flow_0kyfvxp</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -83,8 +87,9 @@
       <bpmn:incoming>Flow_1yjtf07</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:subProcess id="Activity_03za818" name="Obsluga klienta">
-      <bpmn:incoming>Flow_0fszev2</bpmn:incoming>
+      <bpmn:incoming>Flow_1sv3sid</bpmn:incoming>
       <bpmn:outgoing>Flow_0wjvt2u</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true" camunda:collection="clientList" camunda:elementVariable="client" />
       <bpmn:startEvent id="Event_1iv7d3x">
         <bpmn:outgoing>Flow_0amqw16</bpmn:outgoing>
       </bpmn:startEvent>
@@ -98,18 +103,25 @@
       <bpmn:sequenceFlow id="Flow_0gnmipj" sourceRef="Activity_1rfd57a" targetRef="Event_1hb001z" />
       <bpmn:sequenceFlow id="Flow_0amqw16" sourceRef="Event_1iv7d3x" targetRef="Activity_0x56iel" />
       <bpmn:sequenceFlow id="Flow_15wcwj3" sourceRef="Activity_0x56iel" targetRef="Activity_1rfd57a" />
-      <bpmn:manualTask id="Activity_0x56iel" name="Poinformowanie klienta">
+      <bpmn:userTask id="Activity_0x56iel" name="Poinformowanie klienta">
         <bpmn:incoming>Flow_0amqw16</bpmn:incoming>
         <bpmn:outgoing>Flow_15wcwj3</bpmn:outgoing>
-      </bpmn:manualTask>
+      </bpmn:userTask>
     </bpmn:subProcess>
     <bpmn:sequenceFlow id="Flow_0wjvt2u" sourceRef="Activity_03za818" targetRef="Activity_0t7juuf" />
-    <bpmn:sequenceFlow id="Flow_0fszev2" sourceRef="Gateway_03tlmrw" targetRef="Activity_03za818" />
+    <bpmn:sequenceFlow id="Flow_0fszev2" sourceRef="Gateway_03tlmrw" targetRef="Activity_1b58jqk">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_1yjtf07" sourceRef="Activity_0t7juuf" targetRef="Event_1k0rn1o" />
     <bpmn:callActivity id="Activity_0t7juuf" name="Wprowadzenie listy klientow" calledElement="PR_002_ST_PROCESS">
       <bpmn:incoming>Flow_0wjvt2u</bpmn:incoming>
       <bpmn:outgoing>Flow_1yjtf07</bpmn:outgoing>
     </bpmn:callActivity>
+    <bpmn:sequenceFlow id="Flow_1sv3sid" sourceRef="Activity_1b58jqk" targetRef="Activity_03za818" />
+    <bpmn:serviceTask id="Activity_1b58jqk" name="Pobierz klientow" camunda:delegateExpression="${mockDelegate}">
+      <bpmn:incoming>Flow_0fszev2</bpmn:incoming>
+      <bpmn:outgoing>Flow_1sv3sid</bpmn:outgoing>
+    </bpmn:serviceTask>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1u6bp3q">
@@ -178,6 +190,10 @@
           <dc:Bounds x="1457" y="1183" width="85" height="53" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0cpygzd_di" bpmnElement="Activity_1b58jqk">
+        <dc:Bounds x="540" y="920" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_03za818_di" bpmnElement="Activity_03za818" isExpanded="false">
         <dc:Bounds x="760" y="1120" width="100" height="80" />
         <bpmndi:BPMNLabel />
@@ -233,12 +249,16 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0fszev2_di" bpmnElement="Flow_0fszev2">
         <di:waypoint x="590" y="485" />
-        <di:waypoint x="590" y="1160" />
-        <di:waypoint x="760" y="1160" />
+        <di:waypoint x="590" y="920" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1yjtf07_di" bpmnElement="Flow_1yjtf07">
         <di:waypoint x="1100" y="1160" />
         <di:waypoint x="1262" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1sv3sid_di" bpmnElement="Flow_1sv3sid">
+        <di:waypoint x="590" y="1000" />
+        <di:waypoint x="590" y="1160" />
+        <di:waypoint x="760" y="1160" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="TextAnnotation_17hp27r_di" bpmnElement="TextAnnotation_17hp27r">
         <dc:Bounds x="230" y="520" width="102" height="57" />
@@ -277,7 +297,7 @@
       <bpmndi:BPMNShape id="Event_1hb001z_di" bpmnElement="Event_1hb001z">
         <dc:Bounds x="562" y="102" width="36" height="36" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_19jpffc_di" bpmnElement="Activity_0x56iel">
+      <bpmndi:BPMNShape id="Activity_1o69s0a_di" bpmnElement="Activity_0x56iel">
         <dc:Bounds x="270" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_0gnmipj_di" bpmnElement="Flow_0gnmipj">

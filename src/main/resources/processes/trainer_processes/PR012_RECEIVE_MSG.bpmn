@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0hjricj" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="PR012_RECEIVE_MSG" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0rtr2uv</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_0rtr2uv" sourceRef="StartEvent_1" targetRef="Activity_130ebjf" />
+    <bpmn:userTask id="Activity_130ebjf" name="Wygeneruj fakture">
+      <bpmn:incoming>Flow_0rtr2uv</bpmn:incoming>
+      <bpmn:outgoing>Flow_1pvk9ey</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_1pvk9ey" sourceRef="Activity_130ebjf" targetRef="Event_1ve5o08" />
+    <bpmn:endEvent id="Event_0gzlp8r">
+      <bpmn:incoming>Flow_1uz2t1k</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1uz2t1k" sourceRef="Event_1ve5o08" targetRef="Event_0gzlp8r" />
+    <bpmn:intermediateThrowEvent id="Event_1ve5o08" name="Przekaz fakture do akceptacji">
+      <bpmn:incoming>Flow_1pvk9ey</bpmn:incoming>
+      <bpmn:outgoing>Flow_1uz2t1k</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_161l6d9" messageRef="Message_2e32os4" camunda:expression="${execution.getProcessEngineServices().getRuntimeService().createMessageCorrelation(&#34;MSG_GET_INVOICE&#34;).correlateWithResult()}" />
+    </bpmn:intermediateThrowEvent>
+  </bpmn:process>
+  <bpmn:message id="Message_2e32os4" name="MSG_GET_INVOICE" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="PR012_RECEIVE_MSG">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0t5m19b_di" bpmnElement="Activity_130ebjf">
+        <dc:Bounds x="310" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0gzlp8r_di" bpmnElement="Event_0gzlp8r">
+        <dc:Bounds x="632" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1gl4wg2_di" bpmnElement="Event_1ve5o08">
+        <dc:Bounds x="502" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="482" y="145" width="77" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0rtr2uv_di" bpmnElement="Flow_0rtr2uv">
+        <di:waypoint x="218" y="120" />
+        <di:waypoint x="310" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1pvk9ey_di" bpmnElement="Flow_1pvk9ey">
+        <di:waypoint x="410" y="120" />
+        <di:waypoint x="502" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1uz2t1k_di" bpmnElement="Flow_1uz2t1k">
+        <di:waypoint x="538" y="120" />
+        <di:waypoint x="632" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

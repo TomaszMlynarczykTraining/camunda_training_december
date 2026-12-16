@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_18bg1va" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="Process_1a4e580" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_05g90tm</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Activity_0a0hcds">
+      <bpmn:incoming>Flow_05g90tm</bpmn:incoming>
+      <bpmn:outgoing>Flow_1c2xuje</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_05g90tm" sourceRef="StartEvent_1" targetRef="Activity_0a0hcds" />
+    <bpmn:endEvent id="Event_1xkj93w">
+      <bpmn:incoming>Flow_1c2xuje</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1c2xuje" sourceRef="Activity_0a0hcds" targetRef="Event_1xkj93w" />
+    <bpmn:textAnnotation id="TextAnnotation_136ravh">
+      <bpmn:text>na wejscie - kwota faktury, liczba przedmiotow na zamowieniu</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Association_1j14ytf" associationDirection="None" sourceRef="StartEvent_1" targetRef="TextAnnotation_136ravh" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1a4e580">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="252" y="222" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0a0hcds_di" bpmnElement="Activity_0a0hcds">
+        <dc:Bounds x="340" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1xkj93w_di" bpmnElement="Event_1xkj93w">
+        <dc:Bounds x="492" y="222" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_136ravh_di" bpmnElement="TextAnnotation_136ravh">
+        <dc:Bounds x="160" y="80" width="104" height="86" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_1j14ytf_di" bpmnElement="Association_1j14ytf">
+        <di:waypoint x="263" y="224" />
+        <di:waypoint x="238" y="166" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05g90tm_di" bpmnElement="Flow_05g90tm">
+        <di:waypoint x="288" y="240" />
+        <di:waypoint x="340" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1c2xuje_di" bpmnElement="Flow_1c2xuje">
+        <di:waypoint x="440" y="240" />
+        <di:waypoint x="492" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

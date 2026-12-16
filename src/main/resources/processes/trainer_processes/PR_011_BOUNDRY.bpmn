@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1je0bqi" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+  <bpmn:process id="PR_011_BOUNDRY" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0pfa8xo</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:endEvent id="Event_0rgbry2">
+      <bpmn:incoming>Flow_0hb5zoj</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0hb5zoj" sourceRef="Activity_1h7fyjv" targetRef="Event_0rgbry2" />
+    <bpmn:userTask id="Activity_1h7fyjv" name="Decyzja klienta">
+      <bpmn:incoming>Flow_0pfa8xo</bpmn:incoming>
+      <bpmn:outgoing>Flow_0hb5zoj</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_1sajkgg" sourceRef="Event_0fgd3lx" targetRef="Activity_06oxenl" />
+    <bpmn:sequenceFlow id="Flow_0pfa8xo" sourceRef="StartEvent_1" targetRef="Activity_1h7fyjv" />
+    <bpmn:endEvent id="Event_1unvkph">
+      <bpmn:incoming>Flow_1kofbki</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1kofbki" sourceRef="Activity_06oxenl" targetRef="Event_1unvkph" />
+    <bpmn:userTask id="Activity_06oxenl" name="Powiadom klienta o przekroczeniu terminu">
+      <bpmn:incoming>Flow_1sajkgg</bpmn:incoming>
+      <bpmn:outgoing>Flow_1kofbki</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="Event_0fgd3lx" name="10 minut" cancelActivity="false" attachedToRef="Activity_1h7fyjv">
+      <bpmn:outgoing>Flow_1sajkgg</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_1rhue4m">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT30S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="PR_011_BOUNDRY">
+      <bpmndi:BPMNShape id="Event_0rgbry2_di" bpmnElement="Event_0rgbry2">
+        <dc:Bounds x="672" y="72" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="152" y="72" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_18c86w6_di" bpmnElement="Activity_06oxenl">
+        <dc:Bounds x="560" y="200" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1unvkph_di" bpmnElement="Event_1unvkph">
+        <dc:Bounds x="742" y="222" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1mbr261_di" bpmnElement="Activity_1h7fyjv">
+        <dc:Bounds x="340" y="50" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1cyit7d_di" bpmnElement="Event_0fgd3lx">
+        <dc:Bounds x="422" y="112" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="458" y="143" width="43" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0hb5zoj_di" bpmnElement="Flow_0hb5zoj">
+        <di:waypoint x="440" y="90" />
+        <di:waypoint x="672" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1sajkgg_di" bpmnElement="Flow_1sajkgg">
+        <di:waypoint x="440" y="148" />
+        <di:waypoint x="440" y="240" />
+        <di:waypoint x="560" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0pfa8xo_di" bpmnElement="Flow_0pfa8xo">
+        <di:waypoint x="188" y="90" />
+        <di:waypoint x="340" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1kofbki_di" bpmnElement="Flow_1kofbki">
+        <di:waypoint x="660" y="240" />
+        <di:waypoint x="742" y="240" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
